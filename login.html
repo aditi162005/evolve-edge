@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Evolve Edge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-container">
+
+    <div class="logo">
+        <h1>EVOLVE EDGE</h1>
+        <p>AI Powered Decision Support & Community Platform for Farmers</p>
+    </div>
+
+    <div class="auth-box colorful">
+        <h2>Farmer Login</h2>
+
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="text" id="mobile" placeholder="Mobile Number">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p id="error" class="error"></p>
+
+    </div>
+
+</div>
+
+<script>
+function login() {
+
+    var name = document.getElementById("name").value;
+    var mobile = document.getElementById("mobile").value;
+    var password = document.getElementById("password").value;
+
+    if(name === "" || mobile === "" || password === ""){
+        document.getElementById("error").innerText = "All fields required!";
+        return;
+    }
+
+    if(mobile.length !== 10){
+        document.getElementById("error").innerText = "Enter valid 10 digit mobile number!";
+        return;
+    }
+
+    if(password !== "1234"){
+        document.getElementById("error").innerText = "Wrong Password!";
+        return;
+    }
+
+    localStorage.setItem("farmerName", name);
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

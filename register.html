@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Evolve Edge - Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-box colorful">
+    <h2>Farmer Register</h2>
+
+    <input type="text" id="regName" placeholder="Enter Name">
+    <input type="text" id="regMobile" placeholder="Enter Mobile Number">
+    <input type="password" id="regPassword" placeholder="Create Password">
+
+    <button onclick="register()">Register</button>
+
+    <p>Already have account? 
+        <a href="index.html">Login</a>
+    </p>
+
+    <p class="error" id="regMsg"></p>
+</div>
+
+<script>
+function register(){
+    var name=document.getElementById("regName").value;
+    var mobile=document.getElementById("regMobile").value;
+    var pass=document.getElementById("regPassword").value;
+
+    if(name=="" || mobile=="" || pass==""){
+        document.getElementById("regMsg").innerText="Fill all fields!";
+        return;
+    }
+
+    localStorage.setItem("username", name);
+    localStorage.setItem("mobile", mobile);
+    localStorage.setItem("password", pass);
+
+    document.getElementById("regMsg").innerText="Registered Successfully!";
+}
+</script>
+
+</body>
+</html>
